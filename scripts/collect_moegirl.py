@@ -9,7 +9,7 @@ OUT = ROOT / "data" / "raw" / "enrich_moegirl"
 OUT.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "yuri-corpus/0.1 (research; local)"}
 
-HOSTS = ["https://moegirl.uk/api.php", "https://zh.moegirl.org.cn/api.php"]  # 镜像优先（主站时断时续）
+HOSTS = ["https://zh.moegirl.org.cn/api.php", "https://moegirl.uk/api.php"]  # 主站镜像优先（moegirl.uk 当前 403）
 
 def api(params, retries=4):
     qs = urllib.parse.urlencode(params)
