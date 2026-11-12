@@ -106,6 +106,8 @@ python scripts/add_bgm_archive.py && python scripts/add_cngal.py
 python scripts/merge_enriched.py && python scripts/merge_extras.py
 python scripts/collect_birthdays.py both   # 角色生日（VNDB birthday + AniList dateOfBirth）
 python scripts/merge_birthdays.py          # 生日并库（已有 birthday 不覆盖）
+python scripts/merge_bgm_birthdays.py      # Bangumi 角色生日（官方 dump infobox，零网络）
+python scripts/merge_cngal_birthdays.py    # CnGal 角色生日/年龄/身高（本地 raw 缓存）
 ```
 
 ## 数据来源与许可
