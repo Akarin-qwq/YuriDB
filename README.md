@@ -104,6 +104,8 @@ python scripts/build_corpus.py               # 重建主语料
 python scripts/add_vndb_full.py && python scripts/add_anilist_deep.py
 python scripts/add_bgm_archive.py && python scripts/add_cngal.py
 python scripts/merge_enriched.py && python scripts/merge_extras.py
+python scripts/collect_birthdays.py both   # 角色生日（VNDB birthday + AniList dateOfBirth）
+python scripts/merge_birthdays.py          # 生日并库（已有 birthday 不覆盖）
 ```
 
 ## 数据来源与许可
