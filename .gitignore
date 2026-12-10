@@ -8,3 +8,8 @@ data/raw/_archive/
 __pycache__/
 *.pyc
 bgm_token.txt
+
+# v2 语料本体不入 git（体积大，可由脚本从 raw 重建；留档见 Release v0.1-schema-archive）
+data/canonical/
+data/by_source/
+data/by_type/
