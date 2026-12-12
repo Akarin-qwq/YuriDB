@@ -26,7 +26,7 @@ def main():
         "entities": {
             "high_confidence": len(ent),
             "review": len(rev),
-            "records_linked": sum(len(e["source_ids"]) for e in ent + rev),
+            "records_linked": sum(len(e.get("source_ids") or [m["id"] if isinstance(m, dict) else m for m in e.get("members", [])]) for e in ent + rev),
         },
     }
     OUT.write_text(json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")
