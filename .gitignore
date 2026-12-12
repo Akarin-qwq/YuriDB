@@ -13,3 +13,6 @@ bgm_token.txt
 data/canonical/
 data/by_source/
 data/by_type/
+
+# v1 语料副本不入 git（留档见 Release v0.1-schema-archive；raw 里有 backup_works_v1.jsonl）
+data/corpus/works.jsonl
