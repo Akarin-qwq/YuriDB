@@ -19,3 +19,11 @@ data/corpus/works.jsonl
 # purity 归档数据不入 git（可由 scripts/v3_purity_filter.py 从 canonical 重建）
 
 # v1 语料副本不入 git
+
+# v3 purity 归档与构建产物（不入 git）
+data/purity/
+dist/
+
+# agent 工作目录与临时日志
+.alma/
+logs_*.txt
