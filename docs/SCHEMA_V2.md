@@ -70,7 +70,7 @@
 
 ### bangumi book 细分表
 
-platform 取自 Bangumi 官方 dump `subject.jsonlines` 顶层整型字段，映射缓存 `data/raw/bgm_archive/book_platform.json`（由 `scripts/v2_bgm_book_platform.py` 生成）：
+platform 取自 Bangumi 官方 dump `subject.jsonlines` 顶层整型字段，映射缓存 `data/raw/bgm_archive/book_platform.json`（由 `pipeline/transform/v2_bgm_book_platform.py` 生成）：
 
 | platform | 含义 | v2 media_type | format |
 |---|---|---|---|

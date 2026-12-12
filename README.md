@@ -60,7 +60,7 @@ entities = [json.loads(l) for l in open("data/canonical/entities.jsonl", encodin
 }
 ```
 
-## 覆盖统计（自动生成：`python scripts/v2_stats.py`）
+## 覆盖统计（自动生成：`python pipeline/transform/v2_stats.py`）
 
 | 维度 | 数量 |
 |---|---|
@@ -76,7 +76,10 @@ entities = [json.loads(l) for l in open("data/canonical/entities.jsonl", encodin
 ## 目录结构
 
 ```text
-scripts/                     采集、清洗、对齐、统计脚本（断点续跑 + 重试）
+pipeline/
+  collect/                    数据采集与增补抓取脚本（断点续跑 + 重试）
+  transform/                  清洗、分级、实体对齐、统计
+  legacy/                     v1 历史脚本归档（add_*/merge_*/moegirl/corpus）
 docs/SCHEMA_V2.md            目标 Schema 规范（v2）
 data/raw/                    原始抓取缓存（不入 git，可重抓）
 data/canonical/
@@ -103,22 +106,22 @@ data/corpus/                 v1 遗留（只读，待退役）
 
 ```sh
 # 采集（raw 缓存层）
-python scripts/collect_vndb_full.py both     # VNDB g97+g1986 全量
-python scripts/collect_anilist_deep.py       # AniList 全量（带角色）
-python scripts/enrich_vndb.py                # 每部 VN 角色表（断点续跑）
-python scripts/enrich_wikipedia.py 500       # 中文维基摘要
-python scripts/collect_bgm_archive.py        # Bangumi 官方 dump -> 百合条目+角色
-python scripts/collect_cngal.py              # CnGal 百合题材全量
-python scripts/collect_birthdays.py both     # 角色生日
+python pipeline/collect/collect_vndb_full.py both     # VNDB g97+g1986 全量
+python pipeline/collect/collect_anilist_deep.py       # AniList 全量（带角色）
+python pipeline/collect/enrich_vndb.py                # 每部 VN 角色表（断点续跑）
+python pipeline/collect/enrich_wikipedia.py 500       # 中文维基摘要
+python pipeline/collect/collect_bgm_archive.py        # Bangumi 官方 dump -> 百合条目+角色
+python pipeline/collect/collect_cngal.py              # CnGal 百合题材全量
+python pipeline/collect/collect_birthdays.py both     # 角色生日
 # v2 增补与融合
-python scripts/v2_bgm_book_platform.py       # Bangumi book platform 细分映射（本地 dump）
-python scripts/v2_collect_vndb_titles.py     # VNDB 多语言标题/外链补抓
-python scripts/v2_fetch_vndb_tags.py         # VNDB tag rating 补抓（分级）
-python scripts/v2_fetch_anilist_tags.py      # AniList tag rank 补抓（分级）
+python pipeline/transform/v2_bgm_book_platform.py     # Bangumi book platform 细分映射（本地 dump）
+python pipeline/transform/v2_collect_vndb_titles.py   # VNDB 多语言标题/外链补抓
+python pipeline/transform/v2_fetch_vndb_tags.py       # VNDB tag rating 补抓（分级）
+python pipeline/transform/v2_fetch_anilist_tags.py    # AniList tag rank 补抓（分级）
 # 清洗分级 + 拆库 + 实体对齐 + 统计
-python scripts/v2_normalize.py               # -> data/canonical/ + by_source/ + by_type/
-python scripts/v2_entity_resolve.py          # -> entities.jsonl + entities_review.jsonl
-python scripts/v2_stats.py                   # -> stats.json
+python pipeline/transform/v2_normalize.py             # -> data/canonical/ + by_source/ + by_type/
+python pipeline/transform/v2_entity_resolve.py        # -> entities.jsonl + entities_review.jsonl
+python pipeline/transform/v2_stats.py                 # -> stats.json
 ```
 
 ## 数据来源与许可
