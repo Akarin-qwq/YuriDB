@@ -22,6 +22,8 @@ update:
 	$(PY) $(TRANSFORM)/v2_fetch_anilist_tags.py
 	$(PY) $(TRANSFORM)/v2_normalize.py
 	$(PY) $(TRANSFORM)/v2_entity_resolve.py
+	# ⚠ entity_resolve 输出只是自动融合基线，必须紧跟 apply_verdicts 落地人工判定（612 组）
+	$(PY) $(TRANSFORM)/v2_apply_verdicts.py
 	$(PY) $(TRANSFORM)/v2_stats.py
 
 # 覆盖统计（等价于 v2_stats.py 单独跑）

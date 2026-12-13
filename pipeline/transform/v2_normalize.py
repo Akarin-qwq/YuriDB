@@ -4,6 +4,7 @@
 输出 data/canonical/works.jsonl + data/by_source/*.jsonl + data/by_type/*.jsonl。
 口径见 docs/SCHEMA_V2.md：
 - media_type 6 值枚举（bangumi book 按 platform 细分；cngal→vn+region CN；archive_*→anime/other+format）
+- region：cngal→CN；其余源 tags 含国产信号词（国产/中国/中国大陆/中国漫画）→CN（修复A）
 - yuri_confidence 分源规则 + yuri_signal（VNDB 按 tag id：g97/g1986；AniList 按 Yuri rank 80/60）
 - enrichments 命名空间迁移；VNDB BBCode 清洗；bangumi score==0→null；数字 role 1→主角 4→客串
 - id 一律不变；每条记录带 media_type_v1 追溯字段"""
@@ -19,6 +20,11 @@ VNDB_TAGS = ROOT / "data" / "raw" / "vndb_tags.jsonl"
 ANILIST_TAGS = ROOT / "data" / "raw" / "anilist_tags.jsonl"
 
 ARCHIVE_MV = "archive_music_video"  # MV → other
+
+# 修复A（2026-12-13）：国产作品 region 缺失补齐。
+# 任何源的作品若 tags 含下列国产信号词之一 → region="CN"；cngal 原有全源→CN 规则保留在前，
+# 本规则只补 region 为空的记录（含 115 条 bangumi 国产漫画/动画等，如 bangumi:139827）。
+CN_TAG_SIGNALS = ("国产", "中国", "中国大陆", "中国漫画")
 
 def clean_bbcode(s):
     """去 VNDB BBCode（[url=...]、[/xx]、末尾悬挂 [url=）。仅当真的变化才计清洗。"""
@@ -117,6 +123,11 @@ def main():
                     w["format"] = mt[len("archive_"):]
         # 其余（vn/anime/manga/light_novel/game）不变
 
+        # --- region：国产信号词补齐（修复A；cngal 规则在前已置 CN，此处只补空）---
+        if not w.get("region") and any(t in CN_TAG_SIGNALS for t in (w.get("tags") or [])):
+            w["region"] = "CN"
+            stats["region_cn_signal"] += 1
+
         # --- 清洗：BBCode / score==0 / 数字 role ---
         if src == "vndb":
             for k in ("description", "full_description"):
@@ -189,7 +200,7 @@ def main():
         if k.startswith("conf_"):
             print(f"  {k[5:]:26s} {v}")
     print("== 清洗计数 ==")
-    for k in ("bbcode_description", "bbcode_full_description", "score0_null", "role_num", "enrich_moegirl", "enrich_wiki"):
+    for k in ("bbcode_description", "bbcode_full_description", "score0_null", "role_num", "enrich_moegirl", "enrich_wiki", "region_cn_signal"):
         if stats.get(k):
             print(f"  {k:26s} {stats[k]}")
     print("== book platform 细分 ==")

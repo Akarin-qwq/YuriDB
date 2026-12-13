@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """v2 Step5：跨源实体对齐（链接式融合）。
 
+╔══════════════════════════════════════════════════════════════════════╗
+║ ⚠⚠⚠ 本脚本输出为自动融合基线，必须紧跟运行 v2_apply_verdicts.py         ║
+║ ⚠⚠⚠ 落地人工判定（entities_verdicts.jsonl 612 组），否则 entities/     ║
+║ ⚠⚠⚠ review/split 三文件会被回退为自动版，人工复核结果丢失！           ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+
 架构决策（已定）：canonical/works.jsonl 保持每源每作品一条不变（14270 条），
 实体对齐结果写入独立实体表，下游按 source_ids join。误合并可逆、信息零丢失。
 
@@ -251,6 +258,11 @@ def main():
     print("-" * 62)
     print(f"输出: {OUT_ENT}")
     print(f"      {OUT_REV}")
+    print("=" * 62)
+    print("⚠⚠⚠ 本脚本输出为自动融合基线，必须紧跟运行:")
+    print("⚠⚠⚠   python pipeline/transform/v2_apply_verdicts.py   （落地人工判定 612 组）")
+    print("⚠⚠⚠ 否则 entities/review/split 三文件被回退为自动版，人工复核丢失！")
+    print("=" * 62)
 
 
 if __name__ == "__main__":
