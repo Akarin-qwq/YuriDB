@@ -1,9 +1,10 @@
-# YuriDB 流水线入口（Gemini 演进方案 Phase 1）
+# YuriDB 流水线入口（Gemini 演进方案 Phase 1 + Phase 2）
 # 顺序依据 README「重建 / 更新（v2 流水线）」段落
 
 PY := python
 COLLECT := pipeline/collect
 TRANSFORM := pipeline/transform
+BUILD := pipeline/build
 
 # README「重建 / 更新」全链路：采集层 -> v2 增补层 -> 清洗融合层
 .PHONY: update
@@ -27,6 +28,29 @@ update:
 .PHONY: stats
 stats:
 	$(PY) $(TRANSFORM)/v2_stats.py
+
+# Phase 2：构建 dist/ 产物（sqlite + 校验 + 静态包）
+.PHONY: build
+build:
+	$(PY) $(BUILD)/build_sqlite.py
+	$(PY) $(BUILD)/verify_sqlite.py
+	$(PY) $(BUILD)/build_web_bundle.py
+
+# 只跑 sqlite 构建与校验
+.PHONY: build-sqlite
+build-sqlite:
+	$(PY) $(BUILD)/build_sqlite.py
+	$(PY) $(BUILD)/verify_sqlite.py
+
+# 只跑静态包（依赖已有 dist/yuridb.sqlite.gz 生成 manifest 的 sqlite 条目）
+.PHONY: build-web
+build-web:
+	$(PY) $(BUILD)/build_web_bundle.py
+
+# 发布到 R2（需配置 R2_* 环境变量，见 docs/R2_SPEC.md；先 dry-run 核对）
+.PHONY: publish
+publish:
+	$(PY) $(BUILD)/publish_r2.py --dry-run
 
 # 只打印将要执行的命令，不实际运行（核对用）
 .PHONY: dry
