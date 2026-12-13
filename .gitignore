@@ -27,3 +27,7 @@ dist/
 # agent 工作目录与临时日志
 .alma/
 logs_*.txt
+
+# mcp-server 依赖与编译产物
+node_modules/
+mcp-server/dist/
