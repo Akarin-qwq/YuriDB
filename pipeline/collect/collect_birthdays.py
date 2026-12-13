@@ -122,10 +122,14 @@ def collect_anilist(limit=None):
                 for edge in (m.get("characters") or {}).get("edges") or []:
                     node = edge.get("node") or {}
                     dob = node.get("dateOfBirth") or {}
-                    if dob.get("month"):
+                    try:
+                        mo, dy = int(dob.get("month") or 0), int(dob.get("day") or 0)
+                    except (TypeError, ValueError):
+                        continue  # AniList 偶发字符串日期且无法转换，跳过
+                    if mo:
                         name = (node.get("name") or {}).get("full")
                         if name:
-                            b = f"{dob.get('year') or ''}-{dob.get('month'):02d}-{dob.get('day') or '00':02d}".strip("-")
+                            b = f"{dob.get('year') or ''}-{mo:02d}-{dy:02d}".strip("-")
                             birthdays[name] = b
             f.write_text(json.dumps(birthdays, ensure_ascii=False), encoding="utf-8")
             done += 1

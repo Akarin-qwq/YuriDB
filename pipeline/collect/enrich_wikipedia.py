@@ -38,7 +38,7 @@ def lookup(title):
 
 def main(limit=400):
     done = 0
-    for fname in ("anilist_yuri_anime.json", "anilist_yuri_manga.json"):
+    for fname in ("anilist_yuri_anime_deep.json", "anilist_yuri_manga_deep.json"):
         items = json.load(open(RAW / fname, encoding="utf-8"))
         for m in items[:limit]:
             eid = m["id"]
